@@ -1,10 +1,11 @@
-# RESTful API - LPK 4A
+
+# LPK 4A - REST API Express.js dengan CRUD In-Memory
 
 ## 1. Deskripsi Proyek
 
-Proyek ini merupakan implementasi RESTful API sederhana menggunakan Node.js dan Express.js untuk mengelola data barang.
+Proyek ini merupakan implementasi REST API sederhana menggunakan Node.js dan Express.js.
 
-API ini menerapkan operasi CRUD (Create, Read, Update, Delete) dengan penyimpanan data sementara menggunakan array in-memory.
+API ini digunakan untuk mengelola data barang dengan operasi CRUD (Create, Read, Update, Delete). Data disimpan sementara menggunakan array (in-memory), tanpa menggunakan database.
 
 ## 2. Teknologi yang Digunakan
 
@@ -12,63 +13,29 @@ API ini menerapkan operasi CRUD (Create, Read, Update, Delete) dengan penyimpana
 - Express.js
 - Nodemon
 - Postman
-- Git dan GitHub
+- JavaScript
 
-## 3. Struktur Proyek
+## 3. Alamat Server
 
-```text
-lpk-4a/
-├── node_modules/
-├── package-lock.json
-├── package.json
-├── server.js
-└── README.md
-```
+Server berjalan secara lokal pada:
 
-## 4. Cara Menjalankan Proyek
-
-### Persyaratan
-
-Pastikan Node.js dan NPM sudah terinstal pada komputer.
-
-### Instalasi Dependensi
-
-Buka terminal pada folder proyek, kemudian jalankan:
-
-```bash
-npm install
-```
-
-### Menjalankan Server
-
-Jalankan perintah berikut:
-
-```bash
-npm run dev
-```
-
-Server berjalan pada alamat:
-
-```text
 http://localhost:3000
-```
 
-## 5. Dokumentasi Endpoint API
+Base URL API:
 
-Base URL:
-
-```text
 http://localhost:3000/api/items
-```
+
+## 4. API Endpoints
 
 ### A. GET Semua Data
 
 - Method: GET
 - Endpoint: `/api/items`
 - Fungsi: Menampilkan seluruh data barang.
-- Status Code: 200 OK.
+- Request Body: Tidak diperlukan.
+- Status Code: 200 OK
 
-Contoh response:
+Contoh Response:
 
 ```json
 {
@@ -88,29 +55,31 @@ Contoh response:
 - Method: GET
 - Endpoint: `/api/items/:id`
 - Fungsi: Menampilkan data barang berdasarkan ID.
-- Status Code: 200 OK jika data ditemukan.
-- Status Code: 404 Not Found jika data tidak ditemukan.
+- Request Body: Tidak diperlukan.
+- Status Code:
+  - 200 OK: Data ditemukan.
+  - 404 Not Found: Data tidak ditemukan.
 
-Contoh request:
+Contoh URL:
 
-```http
-GET /api/items/1
-```
+`http://localhost:3000/api/items/1`
 
 ### C. POST Tambah Data
 
 - Method: POST
 - Endpoint: `/api/items`
 - Fungsi: Menambahkan data barang baru.
-- Status Code: 201 Created jika berhasil.
-- Status Code: 400 Bad Request jika data wajib tidak diisi.
+- Content-Type: application/json
+- Status Code:
+  - 201 Created: Data berhasil ditambahkan.
+  - 400 Bad Request: Data wajib tidak diisi.
 
-Contoh request body:
+Contoh Request Body:
 
 ```json
 {
   "nama": "Keyboard",
-  "harga": 300000
+  "harga": 250000
 }
 ```
 
@@ -119,10 +88,16 @@ Contoh request body:
 - Method: PUT
 - Endpoint: `/api/items/:id`
 - Fungsi: Memperbarui data barang berdasarkan ID.
-- Status Code: 200 OK jika berhasil.
-- Status Code: 404 Not Found jika data tidak ditemukan.
+- Content-Type: application/json
+- Status Code:
+  - 200 OK: Data berhasil diperbarui.
+  - 404 Not Found: Data tidak ditemukan.
 
-Contoh request body:
+Contoh URL:
+
+`http://localhost:3000/api/items/1`
+
+Contoh Request Body:
 
 ```json
 {
@@ -135,38 +110,45 @@ Contoh request body:
 - Method: DELETE
 - Endpoint: `/api/items/:id`
 - Fungsi: Menghapus data barang berdasarkan ID.
-- Status Code: 200 OK jika berhasil.
-- Status Code: 404 Not Found jika data tidak ditemukan.
+- Request Body: Tidak diperlukan.
+- Status Code:
+  - 200 OK: Data berhasil dihapus.
+  - 404 Not Found: Data tidak ditemukan.
 
-Contoh request:
+Contoh URL:
 
-```http
-DELETE /api/items/2
+`http://localhost:3000/api/items/2`
+
+## 5. Cara Menjalankan Project
+
+1. Buka folder proyek lpk-4a.
+2. Buka terminal pada folder tersebut.
+3. Jalankan perintah:
+
+```bash
+npm install
 ```
+
+4. Jalankan server:
+
+```bash
+npm run dev
+```
+
+5. Server dapat diakses melalui:
+
+`http://localhost:3000`
 
 ## 6. Pengujian API
 
-Pengujian dilakukan menggunakan aplikasi Postman dengan beberapa skenario:
+Pengujian dilakukan menggunakan aplikasi Postman dengan lima operasi HTTP:
 
-1. GET semua data barang.
+1. GET semua data.
 2. GET data berdasarkan ID.
-3. POST untuk menambahkan data barang.
-4. PUT untuk memperbarui data barang.
-5. DELETE untuk menghapus data barang.
-6. Pengujian validasi data menggunakan status 400.
-7. Pengujian data tidak ditemukan menggunakan status 404.
+3. POST tambah data.
+4. PUT update data.
+5. DELETE hapus data.
 
 ## 7. Penyimpanan Data
 
-Data pada proyek ini disimpan menggunakan array in-memory.
-
-Artinya, data hanya tersimpan sementara selama server berjalan. Data dapat kembali ke kondisi awal ketika server dimulai ulang.
-
-## 8. Pengelolaan Repository
-
-Proyek dikelola menggunakan Git dan disimpan pada repository GitHub.
-
-Repository:
-
-https://github.com/Fawazdefa/pbp-240511201-MuhammadFathulFawaz
-
+Data barang disimpan menggunakan array (in-memory) di dalam server.js. Oleh karena itu, data tidak tersimpan secara permanen dan dapat kembali ke kondisi awal ketika server dijalankan ulang.
