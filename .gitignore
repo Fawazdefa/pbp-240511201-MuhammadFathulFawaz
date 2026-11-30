@@ -1,3 +1,6 @@
 
 # Mengabaikan file hasil kompilasi Java
 *.class
+
+# Mengabaikan folder dependensi Node.js
+node_modules/
